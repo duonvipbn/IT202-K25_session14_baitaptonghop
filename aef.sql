@@ -224,6 +224,14 @@ DELIMITER ;
 UPDATE Products SET stock = 20 WHERE product_id = 1;
 UPDATE Products SET stock = 15 WHERE product_id = 2;
 
-UPDATE Wallets SET balance = 5000000.00, status = 'Active' WHERE patient_id = 1;
-UPDATE Wallets SET balance = 50000.00, status = 'Active' WHERE patient_id = 2;
-UPDATE Wallets SET balance = 1000000.00, status = 'Inactive' WHERE patient_id = 3;
+CALL ProcessEquipmentPurchase(1, 1, 2, @res_message);
+SELECT @res_message AS 'Ket qua Kich ban 1';
+
+CALL ProcessEquipmentPurchase(1, 2, 50, @res_message);
+SELECT @res_message AS 'Ket qua Kich ban 2';
+
+CALL ProcessEquipmentPurchase(2, 2, 1, @res_message);
+SELECT @res_message AS 'Ket qua Kich ban 3';
+
+CALL ProcessEquipmentPurchase(3, 2, 1, @res_message);
+SELECT @res_message AS 'Ket qua Kich ban 4';
