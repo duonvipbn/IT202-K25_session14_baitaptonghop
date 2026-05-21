@@ -1,0 +1,13 @@
+PHẦN A: PHÂN TÍCH & THIẾT KẾ
+1. Phân tích I/O
+Đầu vào (IN): p_patient_id (Mã bệnh nhân), p_product_id (Mã sản phẩm), p_quantity (Số lượng).
+Đầu ra (OUT): p_message VARCHAR(255) để trả về thông báo.
+Lý do: Chỉ cần nhận kết quả trả về từ hệ thống mà không cần truyền vào dữ liệu ban đầu, dùng OUT là tối ưu nhất.
+2. Luồng xử lý Giao dịch
+Biến cục bộ: v_stock (Tồn kho), v_price (Giá), v_total_due (Thành tiền), v_balance (Số dư), v_wallet_status (Trạng thái ví).
+Các bước logic:
+Bắt đầu: Khai báo SQLEXCEPTION tự động ROLLBACK khi lỗiMở START TRANSACTION.
+Kiểm tra (IF...ELSEIF): Đọc dữ liệu từ 2 bảng. Nếu sai mã, hết hàng, khóa ví, hoặc thiếu tiền thì ROLLBACK và gán thông báo lỗi.
+Kết thúc (ELSE): Chạy 2 lệnh UPDATE (trừ kho và trừ tiền) Chạy COMMIT để lưu Gán thông báo thành công.
+
+
